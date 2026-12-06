@@ -13,7 +13,12 @@
         <RuntimeIdentifier>win-x64</RuntimeIdentifier>
         <LangVersion>preview</LangVersion>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <AssemblyName>Helldivers2OneKeyStratagem</AssemblyName>
+        <Version>0.0.0</Version>
     </PropertyGroup>
+    <ItemGroup>
+        <AssemblyMetadata Include="BuildTimeUtc" Value="$([System.DateTime]::UtcNow.ToString('O'))" />
+    </ItemGroup>
     <PropertyGroup>
         <BeautySharedRuntimeMode>False</BeautySharedRuntimeMode>
         <!-- beauty into sub-directory, default is libs, quote with "" if contains space  -->
@@ -73,9 +78,10 @@
         <PackageReference Include="System.IO.Pipelines" Version="10.0.0" />
         <PackageReference Include="System.Speech" Version="10.0.0" />
         <PackageReference Include="Xaml.Behaviors.Avalonia" Version="11.3.9" />
-        <PackageReference Include="ZLogger" Version="2.5.10" />
+        <PackageReference Include="ZLogger" Version="2.6.2" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\JeekTools.NET\JeekTools.csproj" />
+        <ProjectReference Include="..\JeekTools.NET\Update\JeekTools.Update.csproj" />
     </ItemGroup>
 </Project>

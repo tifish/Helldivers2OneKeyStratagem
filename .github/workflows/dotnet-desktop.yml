@@ -1,45 +1,111 @@
 name: Build and Release
 
 on:
-    push:
-        branches: ["main"]
-    pull_request:
-        branches: ["main"]
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
-    contents: write # This grants write permissions to the contents scope
+  contents: write
 
 env:
-    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    RELEASE_TAG: "latest_release"
-    PROJECT_NAME: "Helldivers2OneKeyStratagem"
+  PROJECT_NAME: "Helldivers2OneKeyStratagem"
+  PACKAGE_FILE: "Helldivers2OneKeyStratagem-win-x64.zip"
+  MANIFEST_FILE: "latest.json"
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
 
 jobs:
-    build_and_release:
-        runs-on: windows-latest
+  build_and_release:
+    runs-on: windows-latest
 
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v4
-              with:
-                  fetch-depth: 0
-                  submodules: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
 
-            - name: Build
-              run: dotnet build --configuration Release ${{ env.PROJECT_NAME }}.sln
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
 
-            - name: Pack files
-              run: |
-                  cd bin
-                  7Zip\7za.exe a -r ..\${{ env.PROJECT_NAME }}.7z *
-                  cd ..
+      - name: Compute version
+        shell: bash
+        run: |
+          count=$(git rev-list --count HEAD)
+          echo "VERSION=$count" >> "$GITHUB_ENV"
+          echo "DISPLAY_VERSION=v$count" >> "$GITHUB_ENV"
 
-            - name: Delete release and tag
-              run: gh release delete ${{ env.RELEASE_TAG }} --cleanup-tag -y
-              continue-on-error: true
+      - name: Build
+        run: dotnet build --configuration Release ${{ env.PROJECT_NAME }}.sln -p:Version=${{ env.VERSION }}.0.0
 
-            - name: Create a new tag and release
-              run: gh release create ${{ env.RELEASE_TAG }} --generate-notes
+      - name: Package
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath bin\Helldivers2OneKeyStratagem.exe)) {
+              throw "Published package is missing Helldivers2OneKeyStratagem.exe"
+          }
+          Get-ChildItem -Path bin -Filter *.pdb -Recurse -ErrorAction SilentlyContinue | Remove-Item -Force
+          Get-ChildItem -Path bin -Filter Logs -Recurse -Directory -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+          Compress-Archive -Path bin\* -DestinationPath $env:PACKAGE_FILE -Force
 
-            - name: Upload pack
-              run: gh release upload ${{ env.RELEASE_TAG }} ${{ env.PROJECT_NAME }}.7z --clobber
+      - name: Write manifest
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          last=$(python JeekTools.NET/Update/scripts/write-update-manifest.py read-commit \
+            --url "https://github.com/tifish/Helldivers2OneKeyStratagem/releases/download/latest/latest.json" \
+            --url "https://cnb.cool/tifish-dev/Helldivers2OneKeyStratagem/-/releases/download/latest/latest.json" || true)
+          if [ -n "$last" ] && git cat-file -e "${last}^{commit}" 2>/dev/null && [ "$last" != "${{ github.sha }}" ]; then
+            range="$last..HEAD"
+          else
+            range="-20"
+          fi
+          git log --no-merges --pretty='- %s' $range > release-notes.md
+          python JeekTools.NET/Update/scripts/write-update-manifest.py write \
+            --version "$VERSION" \
+            --display-version "$DISPLAY_VERSION" \
+            --tag latest \
+            --file "$PACKAGE_FILE" \
+            --notes-file release-notes.md \
+            --commit "${{ github.sha }}" \
+            --output "$MANIFEST_FILE"
+
+      - name: Publish GitHub release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: Helldivers2OneKeyStratagem 最新版
+          body: |
+            本发行版始终保留最新正式版本，不堆积历史版本。
+
+            - **Windows x64**：下载 `Helldivers2OneKeyStratagem-win-x64.zip` 解压运行 `Helldivers2OneKeyStratagem.exe`。
+            - **国内高速镜像（腾讯 CNB）**：<https://cnb.cool/tifish-dev/Helldivers2OneKeyStratagem/-/releases/tag/latest>
+          files: |
+            Helldivers2OneKeyStratagem-win-x64.zip
+            latest.json
+          fail_on_unmatched_files: true
+          make_latest: true
+
+      - name: Sync release to CNB
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          CNB_REPO: tifish-dev/Helldivers2OneKeyStratagem
+        run: |
+          python JeekTools.NET/Update/scripts/sync-cnb-release.py \
+            --skip-if-no-token \
+            --skip-metadata-if-exists \
+            --tag latest \
+            --name "Helldivers2OneKeyStratagem 最新版" \
+            --body "本发行版始终保留最新正式版本，不堆积历史版本。Windows 下载 Helldivers2OneKeyStratagem-win-x64.zip。" \
+            --make-latest true \
+            --file "Helldivers2OneKeyStratagem-win-x64.zip" \
+            --file "latest.json"

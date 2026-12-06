@@ -1,4 +1,5 @@
 ﻿using Avalonia;
+using JeekTools.Update;
 
 namespace Helldivers2OneKeyStratagem;
 
@@ -8,9 +9,21 @@ class Program
     // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
     // yet and stuff might break.
     [STAThread]
-    public static void Main(string[] args)
+    public static int Main(string[] args)
     {
+        if (
+            SelfUpdateApplier.TryHandleApplyUpdate(
+                args,
+                out var applyExitCode,
+                isPayloadFile: AutoUpdate.IsUpdatePayloadFile,
+                targetExeName: "Helldivers2OneKeyStratagem.exe"
+            )
+        )
+            return applyExitCode;
+
+        AutoUpdate.CleanUp();
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        return 0;
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.

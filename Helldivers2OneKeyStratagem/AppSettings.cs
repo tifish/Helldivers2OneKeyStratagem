@@ -16,13 +16,12 @@ public class AppSettings
     public static readonly string IconsDirectory = Path.Combine(ExeDirectory, "Icons");
     public static readonly string RawIconsDirectory = Path.Combine(ExeDirectory, "RawIcons");
 
-    private static readonly JsonFile<AppSettings> _settingsFile = new(SettingsFile);
-
-    public static async Task Load()
+    public static Task Load()
     {
-        var settings = await _settingsFile.Load();
-        if (settings != null)
+        if (JsonSettingsFile.TryLoad(SettingsFile, out AppSettings settings))
             Settings = settings;
+
+        return Task.CompletedTask;
     }
 
     public static async Task Save()
@@ -30,7 +29,8 @@ public class AppSettings
         if (Design.IsDesignMode)
             return;
 
-        await _settingsFile.Save(Settings);
+        Directory.CreateDirectory(SettingsDirectory);
+        await File.WriteAllTextAsync(SettingsFile, JsonSettingsFile.Serialize(Settings));
     }
 
     public string TriggerKey { get; set; } = "LeftCtrl";
@@ -57,8 +57,6 @@ public class AppSettings
     public double VoiceConfidence { get; set; } = 0.6f;
     public string WakeUpWord { get; set; } = "";
     public bool EnableHotkeyTrigger { get; set; } = true;
-    public const string UpdateUrl =
-        "https://github.com/tifish/Helldivers2OneKeyStratagem/releases/download/latest_release/Helldivers2OneKeyStratagem.7z";
     public bool DisableMirrorDownload { get; set; } = false;
 }
 

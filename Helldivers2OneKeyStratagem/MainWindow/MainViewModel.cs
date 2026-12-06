@@ -919,6 +919,8 @@ public partial class MainViewModel : ObservableObject
         LoadVoiceNames();
     }
 
+    public string AppVersionText => AutoUpdate.DisplayVersion;
+
     [RelayCommand]
     private async Task CheckForUpdate()
     {

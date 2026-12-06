@@ -50,6 +50,8 @@
                             <Button Command="{Binding CheckForUpdateCommand}" Content="{l:Localize CheckForUpdate}" />
 
                             <CheckBox Content="{l:Localize DisableMirrorDownload}" IsChecked="{Binding DisableMirrorDownload}" />
+
+                            <Label Content="{Binding AppVersionText}" />
                         </local:MyHorizontalBlock>
 
                         <local:MyHorizontalBlock>
