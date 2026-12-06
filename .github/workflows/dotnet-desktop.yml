@@ -96,6 +96,7 @@ jobs:
       - name: Sync release to CNB
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         continue-on-error: true
+        shell: bash
         env:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
           CNB_REPO: tifish-dev/Helldivers2OneKeyStratagem
