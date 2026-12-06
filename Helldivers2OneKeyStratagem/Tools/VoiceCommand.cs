@@ -65,7 +65,7 @@ public class VoiceCommand : IDisposable
 
     private SpeechStreamer? _audioStreamer;
 
-    private WaveInEvent? _waveInEvent;
+    private WaveIn? _waveInEvent;
     private bool _isRecognizing;
 
     public void Start()
@@ -229,7 +229,7 @@ public class VoiceCommand : IDisposable
     public async Task<bool> UseMic(int deviceIndex)
     {
         // settings
-        var device = WaveInEvent.GetCapabilities(deviceIndex);
+        var device = WaveIn.GetCapabilities(deviceIndex);
         SupportedWaveFormat supportFormat = 0;
         foreach (SupportedWaveFormat format in Enum.GetValues(typeof(SupportedWaveFormat)))
             if (
@@ -255,7 +255,7 @@ public class VoiceCommand : IDisposable
             await _audioStreamer.DisposeAsync();
         }
 
-        _waveInEvent = new WaveInEvent();
+        _waveInEvent = new WaveIn();
         _waveInEvent.DeviceNumber = deviceIndex; // device.ID;
         _waveInEvent.WaveFormat = GetWaveFormat(
             supportFormat,
@@ -291,9 +291,9 @@ public class VoiceCommand : IDisposable
 
     public async Task<bool> UseMic(string deviceName)
     {
-        for (var i = 0; i < WaveInEvent.DeviceCount; i++)
+        for (var i = 0; i < WaveIn.DeviceCount; i++)
         {
-            var device = WaveInEvent.GetCapabilities(i);
+            var device = WaveIn.GetCapabilities(i);
             if (device.ProductName != deviceName)
                 continue;
 

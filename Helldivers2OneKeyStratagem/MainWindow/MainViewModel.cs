@@ -719,9 +719,9 @@ public partial class MainViewModel : ObservableObject
     {
         Mics.Clear();
 
-        for (var i = 0; i < WaveInEvent.DeviceCount; i++)
+        for (var i = 0; i < WaveIn.DeviceCount; i++)
         {
-            var device = WaveInEvent.GetCapabilities(i);
+            var device = WaveIn.GetCapabilities(i);
             Mics.Add(device.ProductName);
         }
 
@@ -772,7 +772,7 @@ public partial class MainViewModel : ObservableObject
             return;
 
         var reader = new Mp3FileReader(filePath);
-        var waveOut = new WaveOutEvent();
+        var waveOut = new WaveOut();
         waveOut.Init(reader);
         waveOut.PlaybackStopped += (_, _) =>
         {

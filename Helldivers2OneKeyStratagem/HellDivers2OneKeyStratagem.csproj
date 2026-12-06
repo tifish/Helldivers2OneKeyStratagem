@@ -56,28 +56,19 @@
         <!-- <BeautyGitTree>master</BeautyGitTree> -->
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="11.3.9" />
-        <PackageReference Include="Avalonia.Desktop" Version="11.3.9" />
-        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
-        <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.9" />
-        <!--Condition
-    below is needed to remove Avalonia.Diagnostics package from build output in Release
-    configuration.-->
-        <PackageReference
-            Condition="'$(Configuration)' == 'Debug'"
-            Include="Avalonia.Diagnostics"
-            Version="11.3.9"
-        />
-        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-        <PackageReference Include="EdgeTtsSharp" Version="2.0.6" />
+        <PackageReference Include="Avalonia" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+        <PackageReference Include="EdgeTtsSharp" Version="2.0.7" />
         <PackageReference Include="GlobalHotKeys.Windows" Version="0.1.0" />
-        <PackageReference Include="Jeek.Avalonia.Localization" Version="1.3.1" />
-        <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
-        <PackageReference Include="NAudio" Version="2.2.1" />
-        <PackageReference Include="nulastudio.NetBeauty" Version="2.1.5" />
-        <PackageReference Include="System.IO.Pipelines" Version="10.0.0" />
-        <PackageReference Include="System.Speech" Version="10.0.0" />
-        <PackageReference Include="Xaml.Behaviors.Avalonia" Version="11.3.9" />
+        <PackageReference Include="Jeek.Avalonia.Localization" Version="12.0.2" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.0" />
+        <PackageReference Include="NAudio" Version="3.3.0" />
+        <PackageReference Include="nulastudio.NetBeauty" Version="2.1.5.1" />
+        <PackageReference Include="System.Speech" Version="11.0.0" />
+        <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.2.0" />
         <PackageReference Include="ZLogger" Version="2.6.2" />
     </ItemGroup>
     <ItemGroup>

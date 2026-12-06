@@ -127,6 +127,6 @@ public static class IconManager
             }
         }
 
-        writeableBitmap.Save(iconPath);
+        writeableBitmap.Save(iconPath, PngBitmapEncoderOptions.Default);
     }
 }

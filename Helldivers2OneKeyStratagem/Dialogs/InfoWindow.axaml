@@ -10,13 +10,12 @@
     Background="Transparent"
     CanResize="False"
     Closed="InfoWindow_OnClosed"
-    ExtendClientAreaChromeHints="NoChrome"
     ExtendClientAreaToDecorationsHint="True"
     PointerPressed="Window_OnPointerPressed"
     SizeToContent="WidthAndHeight"
-    SystemDecorations="None"
     Topmost="True"
     TransparencyLevelHint="AcrylicBlur"
+    WindowDecorations="None"
     WindowStartupLocation="CenterScreen"
     mc:Ignorable="d">
 
