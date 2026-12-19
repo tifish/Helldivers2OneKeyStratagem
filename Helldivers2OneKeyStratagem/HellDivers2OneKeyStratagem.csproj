@@ -14,6 +14,7 @@
         <LangVersion>preview</LangVersion>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <AssemblyName>Helldivers2OneKeyStratagem</AssemblyName>
+        <JeekLocalizationNamespace>Helldivers2OneKeyStratagem</JeekLocalizationNamespace>
         <Version>0.0.0</Version>
     </PropertyGroup>
     <ItemGroup>
@@ -70,6 +71,9 @@
         <PackageReference Include="System.Speech" Version="11.0.0" />
         <PackageReference Include="Xaml.Behaviors.Avalonia" Version="12.2.0" />
         <PackageReference Include="ZLogger" Version="2.6.2" />
+    </ItemGroup>
+    <ItemGroup>
+        <AdditionalFiles Include="..\bin\Data\Languages.tab" Link="Data\Languages.tab" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\JeekTools.NET\JeekTools.csproj" />
