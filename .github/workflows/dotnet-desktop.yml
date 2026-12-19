@@ -58,7 +58,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
-          last=$(python JeekTools.NET/Update/scripts/write-update-manifest.py read-commit \
+          last=$(python JeekTools.NET/tools/release/scripts/write-update-manifest.py read-commit \
             --url "https://github.com/tifish/Helldivers2OneKeyStratagem/releases/download/latest/latest.json" \
             --url "https://cnb.cool/tifish-dev/Helldivers2OneKeyStratagem/-/releases/download/latest/latest.json" || true)
           if [ -n "$last" ] && git cat-file -e "${last}^{commit}" 2>/dev/null && [ "$last" != "${{ github.sha }}" ]; then
@@ -67,7 +67,7 @@ jobs:
             range="-20"
           fi
           git log --no-merges --pretty='- %s' $range > release-notes.md
-          python JeekTools.NET/Update/scripts/write-update-manifest.py write \
+          python JeekTools.NET/tools/release/scripts/write-update-manifest.py write \
             --version "$VERSION" \
             --display-version "$DISPLAY_VERSION" \
             --tag latest \
@@ -101,7 +101,7 @@ jobs:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
           CNB_REPO: tifish-dev/Helldivers2OneKeyStratagem
         run: |
-          python JeekTools.NET/Update/scripts/sync-cnb-release.py \
+          python JeekTools.NET/tools/release/scripts/sync-cnb-release.py \
             --skip-if-no-token \
             --skip-metadata-if-exists \
             --tag latest \

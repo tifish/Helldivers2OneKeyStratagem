@@ -5,9 +5,13 @@ VisualStudioVersion = 17.11.34909.67
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Helldivers2OneKeyStratagem", "Helldivers2OneKeyStratagem\Helldivers2OneKeyStratagem.csproj", "{994DC79E-6FF4-4740-B364-DB4EFB111235}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JeekTools", "JeekTools.NET\JeekTools.csproj", "{25B6BA49-6E99-99ED-5E72-E0A75F271FB3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JeekTools.Core", "JeekTools.NET\src\JeekTools.Core\JeekTools.Core.csproj", "{0FAC29AD-E796-42D1-AF2F-820E522AE40A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JeekTools.Update", "JeekTools.NET\Update\JeekTools.Update.csproj", "{9E7B6A21-4D8C-4B2F-9F1A-6C8E3D2A5B47}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JeekTools.Logging", "JeekTools.NET\src\JeekTools.Logging\JeekTools.Logging.csproj", "{B179EEDA-9BD2-4A43-B20C-1474C6C98E62}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JeekTools.Windows", "JeekTools.NET\src\JeekTools.Windows\JeekTools.Windows.csproj", "{20D7D812-E8A6-46BE-8B76-BF0D2E94F732}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JeekTools.Update", "JeekTools.NET\src\JeekTools.Update\JeekTools.Update.csproj", "{00E84F3D-47EE-41ED-8234-4C23573ABFD2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -19,14 +23,22 @@ Global
 		{994DC79E-6FF4-4740-B364-DB4EFB111235}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{994DC79E-6FF4-4740-B364-DB4EFB111235}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{994DC79E-6FF4-4740-B364-DB4EFB111235}.Release|Any CPU.Build.0 = Release|Any CPU
-		{25B6BA49-6E99-99ED-5E72-E0A75F271FB3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{25B6BA49-6E99-99ED-5E72-E0A75F271FB3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{25B6BA49-6E99-99ED-5E72-E0A75F271FB3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{25B6BA49-6E99-99ED-5E72-E0A75F271FB3}.Release|Any CPU.Build.0 = Release|Any CPU
-		{9E7B6A21-4D8C-4B2F-9F1A-6C8E3D2A5B47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9E7B6A21-4D8C-4B2F-9F1A-6C8E3D2A5B47}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9E7B6A21-4D8C-4B2F-9F1A-6C8E3D2A5B47}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{9E7B6A21-4D8C-4B2F-9F1A-6C8E3D2A5B47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0FAC29AD-E796-42D1-AF2F-820E522AE40A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0FAC29AD-E796-42D1-AF2F-820E522AE40A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0FAC29AD-E796-42D1-AF2F-820E522AE40A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0FAC29AD-E796-42D1-AF2F-820E522AE40A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B179EEDA-9BD2-4A43-B20C-1474C6C98E62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B179EEDA-9BD2-4A43-B20C-1474C6C98E62}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B179EEDA-9BD2-4A43-B20C-1474C6C98E62}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B179EEDA-9BD2-4A43-B20C-1474C6C98E62}.Release|Any CPU.Build.0 = Release|Any CPU
+		{20D7D812-E8A6-46BE-8B76-BF0D2E94F732}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{20D7D812-E8A6-46BE-8B76-BF0D2E94F732}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{20D7D812-E8A6-46BE-8B76-BF0D2E94F732}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{20D7D812-E8A6-46BE-8B76-BF0D2E94F732}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00E84F3D-47EE-41ED-8234-4C23573ABFD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00E84F3D-47EE-41ED-8234-4C23573ABFD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00E84F3D-47EE-41ED-8234-4C23573ABFD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00E84F3D-47EE-41ED-8234-4C23573ABFD2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

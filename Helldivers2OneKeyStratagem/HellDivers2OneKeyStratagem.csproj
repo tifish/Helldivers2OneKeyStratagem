@@ -76,7 +76,9 @@
         <AdditionalFiles Include="..\bin\Data\Languages.tab" Link="Data\Languages.tab" />
     </ItemGroup>
     <ItemGroup>
-        <ProjectReference Include="..\JeekTools.NET\JeekTools.csproj" />
-        <ProjectReference Include="..\JeekTools.NET\Update\JeekTools.Update.csproj" />
+        <ProjectReference Include="..\JeekTools.NET\src\JeekTools.Core\JeekTools.Core.csproj" />
+        <ProjectReference Include="..\JeekTools.NET\src\JeekTools.Logging\JeekTools.Logging.csproj" />
+        <ProjectReference Include="..\JeekTools.NET\src\JeekTools.Windows\JeekTools.Windows.csproj" />
+        <ProjectReference Include="..\JeekTools.NET\src\JeekTools.Update\JeekTools.Update.csproj" />
     </ItemGroup>
 </Project>
