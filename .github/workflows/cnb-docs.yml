@@ -1,0 +1,41 @@
+# 同步公开展示页（README、LICENSE、引用图片及站内用户文档）到腾讯 CNB 默认分支，
+# 不同步源码与 .github/，且不修改 latest 标签。
+name: CNB Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "README.zh.md"
+      - "LICENSE"
+      - "LICENSE.*"
+      - "docs/**"
+      - "Docs/**"
+      - ".github/workflows/cnb-docs.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Sync showcase docs to CNB
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          CNB_REPO: tifish-dev/Helldivers2OneKeyStratagem
+        run: |
+          python3 JeekTools.NET/tools/release/scripts/sync-cnb-docs.py \
+            --skip-if-no-token \
+            --github-repo "${{ github.repository }}" \
+            --github-branch main
