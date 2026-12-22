@@ -3,8 +3,18 @@ name: Build and Release
 on:
   push:
     branches: ["main"]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "install.cmd"
+      - ".github/workflows/installer.yml"
   pull_request:
     branches: ["main"]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "install.cmd"
+      - ".github/workflows/installer.yml"
   workflow_dispatch:
 
 permissions:
@@ -85,10 +95,21 @@ jobs:
           body: |
             本发行版始终保留最新正式版本，不堆积历史版本。
 
+            - **Windows 一键安装**：下载并运行 `install.cmd`，自动测速选择腾讯 CNB 或 GitHub 较快镜像下载安装。
             - **Windows x64**：下载 `Helldivers2OneKeyStratagem-win-x64.zip` 解压运行 `Helldivers2OneKeyStratagem.exe`。
             - **国内高速镜像（腾讯 CNB）**：<https://cnb.cool/tifish-dev/Helldivers2OneKeyStratagem/-/releases/tag/latest>
           files: |
             Helldivers2OneKeyStratagem-win-x64.zip
+            install.cmd
+          fail_on_unmatched_files: true
+          make_latest: true
+
+      - name: Publish manifest after package
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          files: |
             latest.json
           fail_on_unmatched_files: true
           make_latest: true
@@ -96,6 +117,7 @@ jobs:
       - name: Sync release to CNB
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         continue-on-error: true
+        timeout-minutes: 8
         shell: bash
         env:
           CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
@@ -106,7 +128,8 @@ jobs:
             --skip-metadata-if-exists \
             --tag latest \
             --name "Helldivers2OneKeyStratagem 最新版" \
-            --body "本发行版始终保留最新正式版本，不堆积历史版本。Windows 下载 Helldivers2OneKeyStratagem-win-x64.zip。" \
+            --body "本发行版始终保留最新正式版本，不堆积历史版本。Windows 下载 install.cmd 或 Helldivers2OneKeyStratagem-win-x64.zip。" \
             --make-latest true \
             --file "Helldivers2OneKeyStratagem-win-x64.zip" \
-            --file "latest.json"
+            --file "latest.json" \
+            --file "install.cmd"

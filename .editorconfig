@@ -10,5 +10,10 @@ indent_size = 4
 [*.ps1]
 charset = utf-8-bom
 
-[*.{bat,cmd}]
+[*.cmd]
+charset = utf-8
+end_of_line = crlf
+
+[*.bat]
 charset = gbk
+end_of_line = crlf
